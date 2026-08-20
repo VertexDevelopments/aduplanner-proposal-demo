@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Interactive ADUPlanner.com proposal and square-foot ballpark calculator demo.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23174e3b'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-size='24' fill='white'%3EAP%3C/text%3E%3C/svg%3E">
+  <title>ADUPlanner.com — Proposal Preview</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="toolbar">
+    <a class="brand-lockup" href="#top" aria-label="ADUPlanner.com proposal preview">
+      <span class="brand-mark" aria-hidden="true">AP</span>
+      <span>
+        <span class="brand-name">ADUPlanner.com</span>
+        <span class="brand-subtitle">Proposal Studio — Demo</span>
+      </span>
+    </a>
+    <div class="toolbar-actions">
+      <button class="button button-secondary" id="print-proposal" type="button">Print / Save PDF</button>
+      <button class="button button-primary" id="open-calculator" type="button">Adjust estimate</button>
+    </div>
+  </header>
+
+  <main class="preview-shell" id="top">
+    <article class="proposal" aria-label="ADU construction ballpark proposal">
+      <header class="proposal-header">
+        <aside class="folio">
+          <div>
+            <div class="folio-label">Proposal preview</div>
+            <div class="folio-line"></div>
+            <div class="folio-id">ADUP–DEMO–001</div>
+          </div>
+          <div>
+            <div class="folio-status">ROM • Not a contract</div>
+            <p style="margin: 24px 0 0; color: rgba(255,255,255,.74); font-size: 13px;">Prepared for design review<br>August 20, 2026</p>
+          </div>
+        </aside>
+
+        <div class="cover">
+          <div>
+            <div class="eyebrow">Backyard living, planned clearly</div>
+            <h1>Rental-ready detached ADU.</h1>
+            <p class="cover-deck">A concise construction concept for a durable two-bedroom backyard home—organized around scope, finish quality, and a transparent square-foot ballpark.</p>
+          </div>
+
+          <div class="cover-meta">
+            <div>
+              <span class="meta-label">Prepared for</span>
+              <span class="meta-value">Demo Client</span>
+            </div>
+            <div>
+              <span class="meta-label">Project area</span>
+              <span class="meta-value">Pico Rivera, California</span>
+            </div>
+            <div>
+              <span class="meta-label">Concept size</span>
+              <span class="meta-value"><span data-area>440</span> sq ft</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <section class="section">
+        <div class="section-intro">
+          <div class="section-number">01 / Concept</div>
+          <div>
+            <h2>A compact plan with a complete rental program.</h2>
+            <p class="section-deck">This demo translates the onsite description into a readable concept. Dimensions and scope remain subject to field verification, design development, and AHJ review.</p>
+          </div>
+        </div>
+
+        <div class="scope-board">
+          <div class="scope-item scope-item-wide">
+            <span class="scope-label">Building concept</span>
+            <span class="scope-value">Detached backyard ADU</span>
+            <span class="scope-note">Demo interpretation—confirm attachment and placement.</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-label">Footprint</span>
+            <span class="scope-value"><span data-width>20</span>′ × <span data-length>22</span>′</span>
+            <span class="scope-note"><span data-area>440</span> square feet</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-label">Bedrooms</span>
+            <span class="scope-value">Two</span>
+            <span class="scope-note">Final egress, clearances, and storage TBD.</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-label">Bathroom</span>
+            <span class="scope-value">One full bath</span>
+            <span class="scope-note">Rental-quality fixtures and tile finish.</span>
+          </div>
+          <div class="scope-item">
+            <span class="scope-label">Kitchen</span>
+            <span class="scope-value">Full size + island</span>
+            <span class="scope-note">Appliance and cabinet allowances TBD.</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="section materials">
+        <div class="section-intro">
+          <div class="section-number">02 / Finish</div>
+          <div>
+            <h2>Durable choices, aimed at dependable occupancy.</h2>
+            <p class="section-deck">The material posture favors straightforward maintenance and rental performance. Brands, colors, and allowances will be selected in the detailed proposal.</p>
+          </div>
+        </div>
+
+        <dl class="material-ledger">
+          <div class="material-row">
+            <dt>Finish tier</dt>
+            <dd>Rental quality</dd>
+          </div>
+          <div class="material-row">
+            <dt>Roof</dt>
+            <dd>Composition shingles</dd>
+          </div>
+          <div class="material-row">
+            <dt>Primary flooring</dt>
+            <dd>Durable vinyl plank</dd>
+          </div>
+          <div class="material-row">
+            <dt>Bathroom finish</dt>
+            <dd>Tile at bathroom floor / wet areas, final extent TBD</dd>
+          </div>
+          <div class="material-row">
+            <dt>Kitchen feature</dt>
+            <dd>Full-size kitchen with working island</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section class="price-section" aria-labelledby="price-title">
+        <div class="price-grid">
+          <div>
+            <div class="price-kicker">03 / Construction ballpark</div>
+            <h2 id="price-title" class="price-range" data-range>$132,000–$138,600</h2>
+            <div class="price-formula" data-formula>440 sq ft × $300–$315/sq ft</div>
+          </div>
+          <div class="price-aside">
+            <strong>Pricing posture</strong>
+            <p>Rough order of magnitude based on concept area. It is not a fixed bid or contract price. Final pricing requires verified site conditions, measurements, selections, and local requirements.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-intro">
+          <div class="section-number">04 / Exclusions</div>
+          <div>
+            <h2>Kept outside the ballpark unless added in writing.</h2>
+            <p class="section-deck">Exclusions are shown directly so the customer can distinguish construction ballpark from design and agency costs.</p>
+          </div>
+        </div>
+
+        <ol class="exclusion-list">
+          <li>
+            <span class="exclusion-index">01</span>
+            <span><strong>Permit and agency fees</strong>City, county, utility, school, fire, and other jurisdictional fees are not included.</span>
+          </li>
+          <li>
+            <span class="exclusion-index">02</span>
+            <span><strong>Plans and professional design fees</strong>Architectural, engineering, energy-documentation, survey, and related plan fees are not included.</span>
+          </li>
+          <li>
+            <span class="exclusion-index">03</span>
+            <span><strong>Unverified site and utility conditions</strong>Access, grading, drainage, demolition, trees, soil, utility upgrades, trenching, fire, and other AHJ-driven work remain subject to verification and written scope.</span>
+          </li>
+        </ol>
+      </section>
+
+      <section class="section materials">
+        <div class="section-intro">
+          <div class="section-number">05 / Next</div>
+          <div>
+            <h2>Move from concept to an accountable proposal.</h2>
+            <p class="section-deck">The next version replaces assumptions with measured site conditions, a confirmed jurisdiction stack, finish allowances, and a trade-level scope.</p>
+          </div>
+        </div>
+
+        <div class="process-line">
+          <div class="process-step"><b>01</b><strong>Document</strong><p>Measurements, site photos, utility locations, and project goals.</p></div>
+          <div class="process-step"><b>02</b><strong>Verify</strong><p>Parcel, planning/building, fire, utility, and overlay requirements.</p></div>
+          <div class="process-step"><b>03</b><strong>Specify</strong><p>Plans, finish allowances, options, exclusions, and responsibilities.</p></div>
+          <div class="process-step"><b>04</b><strong>Price</strong><p>Detailed estimate and a separately reviewed contract path.</p></div>
+        </div>
+      </section>
+
+      <footer class="proposal-footer">
+        <div>
+          <div class="footer-brand">ADUPlanner.com</div>
+          <p class="footer-copy">Plan the right unit. See the scope. Understand the price.</p>
+          <p class="demo-note">Demo proposal for presentation review. Scope is unconfirmed. This document is a non-binding ROM preview and not a construction contract.</p>
+        </div>
+        <div class="footer-contact">
+          <a href="https://demo.com">demo.com</a><br>
+          <a href="mailto:hello@demo.com">hello@demo.com</a>
+        </div>
+      </footer>
+    </article>
+  </main>
+
+  <div class="drawer-backdrop" id="drawer-backdrop" hidden></div>
+  <aside class="calculator-drawer" id="calculator-drawer" data-open="false" aria-label="Ballpark calculator">
+    <div class="drawer-header">
+      <div>
+        <p class="drawer-kicker">Pricing calculator</p>
+        <h2>Adjust the concept.</h2>
+      </div>
+      <button class="close-button" id="close-calculator" type="button" aria-label="Close calculator">×</button>
+    </div>
+
+    <form id="calculator-form">
+      <div class="field-grid">
+        <div class="field">
+          <label for="width">Width (ft)</label>
+          <input id="width" name="width" inputmode="decimal" type="number" min="1" step="0.5" required>
+        </div>
+        <div class="field">
+          <label for="length">Length (ft)</label>
+          <input id="length" name="length" inputmode="decimal" type="number" min="1" step="0.5" required>
+        </div>
+        <div class="field">
+          <label for="low-rate">Low $ / sq ft</label>
+          <input id="low-rate" name="lowRate" inputmode="decimal" type="number" min="1" step="1" required>
+        </div>
+        <div class="field">
+          <label for="high-rate">High $ / sq ft</label>
+          <input id="high-rate" name="highRate" inputmode="decimal" type="number" min="1" step="1" required>
+        </div>
+      </div>
+
+      <div class="calculator-error" id="calculator-error" role="alert" hidden></div>
+
+      <div class="calculator-result" aria-live="polite">
+        <small><span data-area>440</span> square feet</small>
+        <strong data-range>$132,000–$138,600</strong>
+        <span data-formula>440 sq ft × $300–$315/sq ft</span>
+      </div>
+
+      <div class="drawer-actions">
+        <button class="button button-dark" type="submit">Use in proposal</button>
+        <button class="button button-quiet" id="reset-calculator" type="button">Reset demo</button>
+      </div>
+    </form>
+
+    <p class="drawer-disclosure">Permit/agency fees and plan/design fees remain excluded unless explicitly added. Calculator output is a ROM range, not a fixed price.</p>
+  </aside>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
