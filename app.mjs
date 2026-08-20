@@ -1,13 +1,20 @@
 import { calculateBallpark, formatCurrency, formatNumber } from "./pricing-engine.mjs";
 
-const STORAGE_KEY = "aduplanner-proposal-demo-v1";
-const defaults = { width: 20, length: 22, lowRate: 300, highRate: 315 };
+const STORAGE_KEY = "aduplanner-proposal-demo-v2";
+const defaults = {
+  areaOverride: 600,
+  width: "",
+  length: "",
+  lowRate: 300,
+  highRate: 315,
+};
 
 const form = document.querySelector("#calculator-form");
 const drawer = document.querySelector("#calculator-drawer");
 const backdrop = document.querySelector("#drawer-backdrop");
 const errorBox = document.querySelector("#calculator-error");
 const fields = {
+  areaOverride: document.querySelector("#area-override"),
   width: document.querySelector("#width"),
   length: document.querySelector("#length"),
   lowRate: document.querySelector("#low-rate"),
@@ -24,7 +31,7 @@ function loadState() {
 
 function writeFields(state) {
   Object.entries(fields).forEach(([key, element]) => {
-    element.value = state[key];
+    element.value = state[key] ?? "";
   });
 }
 
@@ -46,9 +53,10 @@ function render(state) {
     errorBox.hidden = true;
     form.removeAttribute("aria-invalid");
 
-    setText("[data-width]", formatNumber(result.width));
-    setText("[data-length]", formatNumber(result.length));
     setText("[data-area]", formatNumber(result.area));
+    setText("[data-dimensions]", result.areaSource === "dimensions"
+      ? `${formatNumber(result.width)}′ × ${formatNumber(result.length)}′`
+      : "Dimensions pending field layout");
     setText("[data-low-rate]", formatCurrency(result.lowRate));
     setText("[data-high-rate]", formatCurrency(result.highRate));
     setText("[data-low-total]", formatCurrency(result.lowTotal));
@@ -63,8 +71,9 @@ function render(state) {
     );
 
     localStorage.setItem(STORAGE_KEY, JSON.stringify({
-      width: result.width,
-      length: result.length,
+      areaOverride: state.areaOverride ?? "",
+      width: state.width ?? "",
+      length: state.length ?? "",
       lowRate: result.lowRate,
       highRate: result.highRate,
     }));
@@ -79,7 +88,7 @@ function openDrawer() {
   drawer.dataset.open = "true";
   backdrop.hidden = false;
   document.body.dataset.drawerOpen = "true";
-  fields.width.focus();
+  fields.areaOverride.focus();
 }
 
 function closeDrawer() {
@@ -92,7 +101,18 @@ function closeDrawer() {
 writeFields(loadState());
 render(readFields());
 
-form.addEventListener("input", () => render(readFields()));
+form.addEventListener("input", (event) => {
+  if (event.target === fields.areaOverride && fields.areaOverride.value !== "") {
+    fields.width.value = "";
+    fields.length.value = "";
+  }
+  if ((event.target === fields.width || event.target === fields.length)
+      && (fields.width.value !== "" || fields.length.value !== "")) {
+    fields.areaOverride.value = "";
+  }
+  render(readFields());
+});
+
 form.addEventListener("submit", (event) => {
   event.preventDefault();
   render(readFields());

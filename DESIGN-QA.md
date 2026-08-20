@@ -1,27 +1,36 @@
-# Design QA — v0.1
+# Design QA — v0.2
 
 ## Surface
 
-Primary: **Decide / Learn** customer proposal. Secondary: **Compare** pricing and exclusions.
+Primary: **Decide / Learn** customer proposal. Secondary: **Compare** pricing, exclusions, and unresolved site risk.
 
 ## Browser verification
 
-- Desktop viewport: 1280 px wide
-- Mobile viewport: 390 × 844 px; no clipping, horizontal overflow, or control overlap
-- Full-page layout rendered without clipping or overlap
-- Calculator drawer opens, updates proposal values, resets, and closes
-- Print/PDF control is present; print styles hide editor controls
-- Console after favicon fix: 0 errors, 0 warnings
+- Desktop viewport: 1280 × 900 px; cover hierarchy and metadata rendered without clipping.
+- Mobile viewport: true Playwright 390 × 844 px.
+- Mobile DOM evidence: `clientWidth = 390`, `scrollWidth = 390`; no horizontal overflow.
+- Mobile toolbar, headline, project deck, and controls fit without overlap.
+- Calculator drawer opens and updates the proposal.
+- Current browser console: 0 errors, 0 warnings.
 
-## Interaction evidence
+## Calculation and interaction evidence
 
-- Default: 20 × 22 = 440 sq ft → $132,000–$138,600
-- Test change: 21 × 22 = 462 sq ft → $138,600–$145,530
-- Reset restored default demo values
+- Default area override: 600 sq ft × $300–$315/sq ft = $180,000–$189,000.
+- Override test: 500 sq ft = $150,000–$157,500.
+- Dimension mode test: 20 × 30 ft = 600 sq ft = $180,000–$189,000.
+- Entering dimensions clears the area override and updates the displayed dimension label.
+- Automated pricing tests: 6 passed, 0 failed.
+
+## Private print verification
+
+- Confidential client proposal rendered as an 8-page US Letter PDF.
+- All eight pages visually inspected through a contact sheet.
+- No blank continuation pages, orphaned rows, clipped sections, or overlapping content.
+- Original site media remains outside the public repository.
 
 ## Slop diagnostic
 
-Score: **0/10**
+Score: **0/10**.
 
 No tells fired:
 
@@ -38,4 +47,4 @@ No tells fired:
 
 ## Privacy review
 
-The public demo contains only `Demo Client` and city-level `Pico Rivera, California`. Claudia’s name, street address, coordinates, photos, measurements, and documents are not included.
+The current public tree contains only `Demo Client` and city-level `Pico Rivera, California`. A case-identifier scan for the private client name, street address, coordinates, and internal case ID returned zero matches. Original photos, video, measurements, and private proposal artifacts are not included.

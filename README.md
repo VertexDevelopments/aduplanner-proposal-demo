@@ -4,10 +4,18 @@ Interactive, responsive proposal preview and square-foot ROM calculator for ADUP
 
 ## Demo rule
 
+Use either a verified total-area override or measured width × length:
+
 ```text
-area = width × length
+area = supplied livable area, or width × length
 low ballpark = area × $300/sq ft
 high ballpark = area × $315/sq ft
+```
+
+Current redacted concept:
+
+```text
+600 sq ft × $300–$315/sq ft = $180,000–$189,000
 ```
 
 The supplied 20 × 22 ft example equals 440 sq ft and produces **$132,000–$138,600**.

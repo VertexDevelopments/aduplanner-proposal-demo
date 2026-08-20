@@ -1,21 +1,18 @@
 export function calculateBallpark({
-  width,
-  length,
+  width = "",
+  length = "",
   lowRate = 300,
   highRate = 315,
   areaOverride = null,
 }) {
-  const parsedWidth = Number(width);
-  const parsedLength = Number(length);
+  const parsedWidth = width === "" || width === null ? null : Number(width);
+  const parsedLength = length === "" || length === null ? null : Number(length);
   const parsedLowRate = Number(lowRate);
   const parsedHighRate = Number(highRate);
   const parsedOverride = areaOverride === null || areaOverride === "" ? null : Number(areaOverride);
 
-  const values = [parsedLowRate, parsedHighRate];
-  if (parsedOverride === null) values.push(parsedWidth, parsedLength);
-
-  if (values.some((value) => !Number.isFinite(value) || value <= 0)) {
-    throw new Error("Dimensions and rates must be positive numbers.");
+  if (![parsedLowRate, parsedHighRate].every((value) => Number.isFinite(value) && value > 0)) {
+    throw new Error("Rates must be positive numbers.");
   }
 
   if (parsedLowRate > parsedHighRate) {
@@ -26,12 +23,20 @@ export function calculateBallpark({
     throw new Error("Area override must be a positive number.");
   }
 
+  if (parsedOverride === null) {
+    if (![parsedWidth, parsedLength].every((value) => Number.isFinite(value) && value > 0)) {
+      throw new Error("Enter a total area or both positive width and length dimensions.");
+    }
+  }
+
+  const areaSource = parsedOverride === null ? "dimensions" : "override";
   const area = parsedOverride ?? parsedWidth * parsedLength;
 
   return {
     area,
-    width: parsedWidth,
-    length: parsedLength,
+    areaSource,
+    width: areaSource === "dimensions" ? parsedWidth : null,
+    length: areaSource === "dimensions" ? parsedLength : null,
     lowRate: parsedLowRate,
     highRate: parsedHighRate,
     lowTotal: area * parsedLowRate,

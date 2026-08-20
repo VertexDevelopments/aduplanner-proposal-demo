@@ -17,9 +17,15 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  max-width: 100%;
+  overflow-x: hidden;
+  scroll-behavior: smooth;
+}
 
 body {
+  max-width: 100%;
+  overflow-x: hidden;
   margin: 0;
   color: var(--ink);
   background: var(--canvas);
@@ -174,7 +180,7 @@ a:focus-visible {
 }
 
 .cover::after {
-  content: "20′ × 22′";
+  content: "600 SQ FT";
   position: absolute;
   right: -14px;
   bottom: 12px;
@@ -389,6 +395,8 @@ h2 {
 
 .field-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .field { display: grid; gap: 7px; }
+.field-wide { grid-column: 1 / -1; }
+.field-hint { margin: -1px 0 2px; color: var(--muted); font-size: 11px; line-height: 1.4; }
 .field label { font-size: 12px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
 .field input { width: 100%; min-height: 48px; padding: 10px 12px; color: var(--ink); background: #fff; border: 1px solid var(--line-strong); border-radius: var(--radius); }
 .field input:focus { border-color: var(--focus); }
@@ -403,13 +411,18 @@ h2 {
 
 @media (max-width: 760px) {
   .brand-subtitle { display: none; }
-  .toolbar { min-height: 64px; padding: 10px 14px; }
+  .toolbar { width: 100%; min-height: 64px; padding: 10px 14px; }
+  .brand-lockup { min-width: 0; }
+  .brand-name { white-space: nowrap; }
   .toolbar .button { padding: 8px 10px; font-size: 12px; }
+  .toolbar-actions { flex: 0 0 auto; }
   .toolbar-actions .button-secondary { display: none; }
   .preview-shell { margin: 14px auto; padding: 0; }
   .proposal-header { grid-template-columns: 1fr; min-height: 0; }
   .folio { min-height: 230px; padding: 30px; }
-  .cover { min-height: 520px; padding: 36px 28px; }
+  .cover { min-width: 0; min-height: 520px; padding: 36px 28px; }
+  h1 { max-width: 100%; font-size: clamp(42px, 11.5vw, 46px); overflow-wrap: normal; }
+  .cover-deck { max-width: 100%; }
   .cover-meta { grid-template-columns: 1fr; gap: 12px; }
   .section { padding: 54px 28px; }
   .section-intro { grid-template-columns: 1fr; gap: 12px; margin-bottom: 34px; }
