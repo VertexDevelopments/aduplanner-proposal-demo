@@ -7,6 +7,7 @@ Primary: **Decide / Learn** customer proposal. Secondary: **Compare** pricing an
 ## Browser verification
 
 - Desktop viewport: 1280 px wide
+- Mobile viewport: 390 × 844 px; no clipping, horizontal overflow, or control overlap
 - Full-page layout rendered without clipping or overlap
 - Calculator drawer opens, updates proposal values, resets, and closes
 - Print/PDF control is present; print styles hide editor controls
